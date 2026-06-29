@@ -1,0 +1,1 @@
+- [MySQL startup](mysql-startup.md) — MySQL must start via nohup foreground in start.sh; --daemonize flag silently dies in Replit; health check via socket not TCP.

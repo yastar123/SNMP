@@ -1,0 +1,112 @@
+@extends('layouts.app')
+@section('title', 'Edit Access Point')
+@section('page-title', 'Edit Access Point')
+
+@section('content')
+<div class="page-header">
+    <div>
+        <div class="page-title">Edit: {{ $accessPoint->name }}</div>
+        <div class="page-subtitle">Perbarui konfigurasi Access Point.</div>
+    </div>
+    <a href="{{ route('access-points.index') }}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Kembali
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-xl-8">
+        <form method="POST" action="{{ route('access-points.update', $accessPoint) }}">
+            @csrf @method('PUT')
+
+            <div class="form-card mb-4">
+                <h6 style="font-weight:700;color:#1e293b;margin-bottom:16px"><i class="bi bi-router me-2 text-primary"></i>Informasi Perangkat</h6>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nama Access Point <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control @error('name') is-invalid @enderror"
+                            value="{{ old('name', $accessPoint->name) }}">
+                        @error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">IP Address <span class="text-danger">*</span></label>
+                        <input type="text" name="ip_address" class="form-control @error('ip_address') is-invalid @enderror"
+                            value="{{ old('ip_address', $accessPoint->ip_address) }}">
+                        @error('ip_address')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Lokasi / Deskripsi</label>
+                        <input type="text" name="location" class="form-control"
+                            value="{{ old('location', $accessPoint->location) }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card mb-4">
+                <h6 style="font-weight:700;color:#1e293b;margin-bottom:16px"><i class="bi bi-gear me-2 text-primary"></i>Konfigurasi SNMP</h6>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">SNMP Community</label>
+                        <input type="text" name="snmp_community" class="form-control"
+                            value="{{ old('snmp_community', $accessPoint->snmp_community) }}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Versi SNMP</label>
+                        <select name="snmp_version" class="form-select">
+                            <option value="1"  {{ old('snmp_version', $accessPoint->snmp_version)=='1'  ? 'selected':'' }}>v1</option>
+                            <option value="2c" {{ old('snmp_version', $accessPoint->snmp_version)=='2c' ? 'selected':'' }}>v2c</option>
+                            <option value="3"  {{ old('snmp_version', $accessPoint->snmp_version)=='3'  ? 'selected':'' }}>v3</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Port SNMP</label>
+                        <input type="number" name="snmp_port" class="form-control"
+                            value="{{ old('snmp_port', $accessPoint->snmp_port) }}" min="1" max="65535">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card mb-4">
+                <h6 style="font-weight:700;color:#1e293b;margin-bottom:16px"><i class="bi bi-diagram-3 me-2 text-primary"></i>OID Konfigurasi</h6>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">OID In Octets</label>
+                        <input type="text" name="oid_in_octets" class="form-control form-control-sm font-monospace"
+                            value="{{ old('oid_in_octets', $accessPoint->oid_in_octets) }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">OID Out Octets</label>
+                        <input type="text" name="oid_out_octets" class="form-control form-control-sm font-monospace"
+                            value="{{ old('oid_out_octets', $accessPoint->oid_out_octets) }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">OID Interface Status</label>
+                        <input type="text" name="oid_if_status" class="form-control form-control-sm font-monospace"
+                            value="{{ old('oid_if_status', $accessPoint->oid_if_status) }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">OID Client Count (opsional)</label>
+                        <input type="text" name="oid_client_count" class="form-control form-control-sm font-monospace"
+                            value="{{ old('oid_client_count', $accessPoint->oid_client_count) }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-card mb-4">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="is_active" id="isActive" value="1"
+                        {{ old('is_active', $accessPoint->is_active) ? 'checked' : '' }} style="width:40px;height:22px">
+                    <label class="form-check-label ms-2" for="isActive">
+                        <strong>Aktifkan Pemantauan</strong>
+                        <div style="font-size:12px;color:#64748b">Sistem akan memantau Access Point ini secara berkala.</div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Simpan Perubahan</button>
+                <a href="{{ route('access-points.index') }}" class="btn btn-outline-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
+@endsection
