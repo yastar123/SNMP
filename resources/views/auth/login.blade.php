@@ -413,6 +413,7 @@
                 </button>
             </form>
 
+            @if(app()->environment('local', 'development'))
             <div class="demo-box">
                 <div class="demo-title">
                     <i class="bi bi-info-circle"></i> Akun Demo
@@ -430,6 +431,7 @@
                     <span class="demo-cred" onclick="fillLogin('admin_sari','sari123')">admin_sari / sari123</span>
                 </div>
             </div>
+            @endif
         </div>
 
         <div class="panel-right-footer">

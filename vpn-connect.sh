@@ -20,6 +20,11 @@ log()  { echo "[vpn] $*"; }
 warn() { echo "[vpn] WARNING: $*" >&2; }
 die()  { echo "[vpn] ERROR: $*" >&2; exit 1; }
 
+# ── Cek root (harus sebelum operasi privileged) ───────────────────────────────
+if ! is_replit && [ "$(id -u)" -ne 0 ]; then
+    die "Script ini harus dijalankan sebagai root: sudo bash vpn-connect.sh"
+fi
+
 # ── Validasi kredensial ───────────────────────────────────────────────────────
 if [ -z "$VPN_PASS" ]; then
     die "VPN_PASSWORD belum di-set. Tambahkan ke environment atau Replit Secrets."
