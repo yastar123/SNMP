@@ -13,176 +13,162 @@ class AccessPointSeeder extends Seeder
     {
         $superAdmin = User::where('username', 'super_admin')->first();
 
+        // Data AP real dari jaringan CWE (semua Unifi kecuali disebutkan lain)
         $aps = [
+            // ── Lantai 1 ─────────────────────────────────────────────
             [
-                'name'           => 'AP-Lobby',
-                'ip_address'     => '192.168.1.10',
-                'location'       => 'Lobby Utama',
-                'snmp_community' => 'public',
-                'snmp_version'   => '2c',
-                'snmp_port'      => 161,
-                'is_active'      => true,
-                'last_status'    => 'up',
-                'last_in_bps'    => rand(2000000, 10000000),
-                'last_out_bps'   => rand(500000, 3000000),
-                'last_client_count' => rand(12, 30),
-                'last_in_octets'    => rand(100000000, 999999999),
-                'last_out_octets'   => rand(30000000, 300000000),
+                'name'     => 'AP-Receptionist-L1',
+                'ip_address' => '10.0.1.67',
+                'location' => 'Resepsionist Lantai 1',
+            ],
+            // ── Lantai 2 ─────────────────────────────────────────────
+            [
+                'name'     => 'AP-Acara-L2',
+                'ip_address' => '10.0.1.81',
+                'location' => 'Area Acara Lantai 2',
+            ],
+            // ── Lantai 3 ─────────────────────────────────────────────
+            [
+                'name'     => 'AP-L3-1',
+                'ip_address' => '10.0.1.66',
+                'location' => 'Lantai 3 - Area 1',
             ],
             [
-                'name'           => 'AP-Ruang-A',
-                'ip_address'     => '192.168.1.11',
-                'location'       => 'Ruang Kelas A',
-                'snmp_community' => 'public',
-                'snmp_version'   => '2c',
-                'snmp_port'      => 161,
-                'is_active'      => true,
-                'last_status'    => 'up',
-                'last_in_bps'    => rand(1000000, 8000000),
-                'last_out_bps'   => rand(300000, 2000000),
-                'last_client_count' => rand(8, 25),
-                'last_in_octets'    => rand(50000000, 500000000),
-                'last_out_octets'   => rand(15000000, 150000000),
+                'name'     => 'AP-L3-3',
+                'ip_address' => '10.0.3.188',
+                'location' => 'Lantai 3 - Area 3',
+            ],
+            // ── Lantai 4 ─────────────────────────────────────────────
+            [
+                'name'     => 'AP-L4-1',
+                'ip_address' => '10.0.1.16',
+                'location' => 'Lantai 4 - Area 1',
             ],
             [
-                'name'           => 'AP-Kantin',
-                'ip_address'     => '192.168.1.12',
-                'location'       => 'Kantin',
-                'snmp_community' => 'secure',
-                'snmp_version'   => '2c',
-                'snmp_port'      => 161,
-                'is_active'      => true,
-                'last_status'    => 'down',
-                'last_in_bps'    => 0,
-                'last_out_bps'   => 0,
-                'last_client_count' => 0,
-                'last_in_octets'    => 0,
-                'last_out_octets'   => 0,
+                'name'     => 'AP-L4-2',
+                'ip_address' => '10.0.1.15',
+                'location' => 'Lantai 4 - Area 2',
             ],
             [
-                'name'           => 'AP-Aula',
-                'ip_address'     => '192.168.1.13',
-                'location'       => 'Aula Serbaguna',
-                'snmp_community' => 'public',
-                'snmp_version'   => '2c',
-                'snmp_port'      => 161,
-                'is_active'      => true,
-                'last_status'    => 'up',
-                'last_in_bps'    => rand(5000000, 20000000),
-                'last_out_bps'   => rand(1000000, 5000000),
-                'last_client_count' => rand(20, 60),
-                'last_in_octets'    => rand(200000000, 999999999),
-                'last_out_octets'   => rand(50000000, 400000000),
+                'name'     => 'AP-L4-3',
+                'ip_address' => '10.0.1.24',
+                'location' => 'Lantai 4 - Area 3',
+            ],
+            // ── Lantai 5 ─────────────────────────────────────────────
+            [
+                'name'     => 'AP-L5-1',
+                'ip_address' => '10.0.2.147',
+                'location' => 'Lantai 5 - Area 1',
             ],
             [
-                'name'           => 'AP-Parkir',
-                'ip_address'     => '192.168.1.14',
-                'location'       => 'Area Parkir',
-                'snmp_community' => 'public',
-                'snmp_version'   => '2c',
-                'snmp_port'      => 161,
-                'is_active'      => true,
-                'last_status'    => 'up',
-                'last_in_bps'    => rand(200000, 2000000),
-                'last_out_bps'   => rand(50000, 500000),
-                'last_client_count' => rand(2, 10),
-                'last_in_octets'    => rand(10000000, 100000000),
-                'last_out_octets'   => rand(3000000, 30000000),
+                'name'     => 'AP-L5-2',
+                'ip_address' => '10.0.1.23',
+                'location' => 'Lantai 5 - Area 2',
             ],
             [
-                'name'           => 'AP-Lab-Komputer',
-                'ip_address'     => '192.168.1.15',
-                'location'       => 'Laboratorium Komputer',
-                'snmp_community' => 'public',
-                'snmp_version'   => '2c',
-                'snmp_port'      => 161,
-                'is_active'      => true,
-                'last_status'    => 'up',
-                'last_in_bps'    => rand(8000000, 30000000),
-                'last_out_bps'   => rand(2000000, 8000000),
-                'last_client_count' => rand(25, 50),
-                'last_in_octets'    => rand(300000000, 999999999),
-                'last_out_octets'   => rand(80000000, 500000000),
+                'name'     => 'AP-L5-3',
+                'ip_address' => '10.0.1.22',
+                'location' => 'Lantai 5 - Area 3',
             ],
             [
-                'name'           => 'AP-Perpustakaan',
-                'ip_address'     => '192.168.1.16',
-                'location'       => 'Perpustakaan Lantai 2',
-                'snmp_community' => 'public',
-                'snmp_version'   => '2c',
-                'snmp_port'      => 161,
-                'is_active'      => false,
-                'last_status'    => 'unknown',
-                'last_in_bps'    => 0,
-                'last_out_bps'   => 0,
-                'last_client_count' => 0,
-                'last_in_octets'    => 0,
-                'last_out_octets'   => 0,
+                'name'     => 'AP-R-Rapat-L5',
+                'ip_address' => '10.0.1.250',
+                'location' => 'Ruang Rapat Lantai 5',
+            ],
+            [
+                'name'     => 'AP-Dosen-L5',
+                'ip_address' => '10.0.2.232',
+                'location' => 'Ruang Dosen Lantai 5',
+            ],
+            // ── Lantai 6 ─────────────────────────────────────────────
+            [
+                'name'     => 'AP-L6-1',
+                'ip_address' => '10.0.1.17',
+                'location' => 'Lantai 6 - Area 1',
+            ],
+            // ── Lantai 7 ─────────────────────────────────────────────
+            [
+                'name'     => 'AP-L7-1',
+                'ip_address' => '10.0.1.48',
+                'location' => 'Lantai 7 - Area 1',
+            ],
+            [
+                'name'     => 'AP-L7-2',
+                'ip_address' => '10.0.1.40',
+                'location' => 'Lantai 7 - Area 2',
+            ],
+            [
+                'name'     => 'AP-L7-3',
+                'ip_address' => '10.0.1.74',
+                'location' => 'Lantai 7 - Area 3',
+            ],
+            // ── Lantai 8 ─────────────────────────────────────────────
+            [
+                'name'     => 'AP-L8-1',
+                'ip_address' => '10.0.1.14',
+                'location' => 'Lantai 8 - Area 1',
+            ],
+            [
+                'name'     => 'AP-L8-3',
+                'ip_address' => '10.0.1.9',
+                'location' => 'Lantai 8 - Area 3',
+            ],
+            // ── Area Lain ─────────────────────────────────────────────
+            [
+                'name'     => 'AP-Acara-1',
+                'ip_address' => '10.0.1.20',
+                'location' => 'Area Acara 1',
+            ],
+            [
+                'name'     => 'AP-Kantin',
+                'ip_address' => '10.0.1.231',
+                'location' => 'Kantin',
+            ],
+            [
+                'name'     => 'AP-Workshop',
+                'ip_address' => '10.0.1.109',
+                'location' => 'Workshop',
+            ],
+            [
+                'name'     => 'AP-Yayasan',
+                'ip_address' => '10.0.1.42',
+                'location' => 'Yayasan',
+            ],
+            [
+                'name'     => 'AP-Server-Gedung',
+                'ip_address' => '10.0.3.93',
+                'location' => 'Server Gedung 1',
+            ],
+            [
+                'name'     => 'AP-GA',
+                'ip_address' => '192.168.0.52',
+                'location' => 'General Affairs (GA)',
+            ],
+            [
+                'name'     => 'AP-Direktur',
+                'ip_address' => '192.168.0.240',
+                'location' => 'Ruang Direktur',
             ],
         ];
 
         foreach ($aps as $apData) {
-            $apData['created_by']     = $superAdmin?->id;
-            $apData['last_checked_at'] = now()->subMinutes(rand(1, 10));
+            $apData['snmp_community']  = 'public';
+            $apData['snmp_version']    = '2c';
+            $apData['snmp_port']       = 161;
+            $apData['is_active']       = true;
+            $apData['last_status']     = 'unknown';
+            $apData['last_in_bps']     = 0;
+            $apData['last_out_bps']    = 0;
+            $apData['last_client_count'] = 0;
+            $apData['last_in_octets']  = null;
+            $apData['last_out_octets'] = null;
+            $apData['created_by']      = $superAdmin?->id;
+            $apData['last_checked_at'] = null;
 
-            $ap = AccessPoint::updateOrCreate(
+            AccessPoint::updateOrCreate(
                 ['ip_address' => $apData['ip_address']],
                 $apData
             );
-
-            // Seed some bandwidth history for the last 24 hours
-            $this->seedHistory($ap);
-        }
-    }
-
-    private function seedHistory(AccessPoint $ap): void
-    {
-        if ($ap->last_status === 'down') {
-            // Only a few down records
-            for ($i = 0; $i < 5; $i++) {
-                BandwidthHistory::create([
-                    'access_point_id' => $ap->id,
-                    'in_octets'       => 0,
-                    'out_octets'      => 0,
-                    'in_bps'          => 0,
-                    'out_bps'         => 0,
-                    'status'          => 'down',
-                    'client_count'    => 0,
-                    'recorded_at'     => now()->subMinutes($i * 5),
-                ]);
-            }
-            return;
-        }
-
-        if ($ap->last_status === 'unknown') return;
-
-        $inOctets  = rand(50000000, 200000000);
-        $outOctets = rand(15000000, 60000000);
-
-        // 24 hours of data, every 5 minutes = 288 records
-        for ($i = 287; $i >= 0; $i--) {
-            $recordedAt = now()->subMinutes($i * 5);
-            $hour       = (int)$recordedAt->format('H');
-            $mult       = ($hour >= 7 && $hour <= 21) ? 1.0 : 0.15;
-
-            $inIncrement  = (int)(rand(100000, 600000) * $mult);
-            $outIncrement = (int)(rand(30000, 180000)  * $mult);
-            $inOctets    += $inIncrement;
-            $outOctets   += $outIncrement;
-
-            $inBps  = ($inIncrement  * 8) / 300; // per 300 seconds
-            $outBps = ($outIncrement * 8) / 300;
-
-            BandwidthHistory::create([
-                'access_point_id' => $ap->id,
-                'in_octets'       => $inOctets,
-                'out_octets'      => $outOctets,
-                'in_bps'          => $inBps,
-                'out_bps'         => $outBps,
-                'status'          => 'up',
-                'client_count'    => (int)(rand(5, 50) * $mult),
-                'recorded_at'     => $recordedAt,
-            ]);
         }
     }
 }

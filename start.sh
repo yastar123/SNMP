@@ -57,7 +57,7 @@ for i in $(seq 1 30); do
   echo "[snmp] Waiting... ${i}s"
 done
 
-# ── 5. Setup database & user ──
+# ── 5. Setup database ──
 echo "[snmp] Setting up database..."
 mysql --socket="$MYSQL_SOCK" -u root 2>/dev/null <<SQL || true
   CREATE DATABASE IF NOT EXISTS snmp_monitoring CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -99,21 +99,40 @@ php artisan key:generate --force --quiet
 echo "[snmp] Running migrations..."
 php artisan migrate --force --no-interaction 2>&1
 
-# ── 8. Seed if users table is empty ──
+# ── 8. Seed users if empty ──
 USER_COUNT=$(mysql --socket="$MYSQL_SOCK" -u root snmp_monitoring \
   -se "SELECT COUNT(*) FROM users;" 2>/dev/null || echo "0")
 
 echo "[snmp] Users in DB: $USER_COUNT"
 if [ "$USER_COUNT" = "0" ]; then
-  echo "[snmp] Seeding demo data..."
-  php artisan db:seed --force --no-interaction 2>&1
+  echo "[snmp] Seeding users..."
+  php artisan db:seed --class=UserSeeder --force --no-interaction 2>&1
 fi
 
-# ── 9. Also run SNMP poll to populate initial data ──
+# ── 9. Reseed APs if old demo data detected (192.168.1.x range) ──
+OLD_AP=$(mysql --socket="$MYSQL_SOCK" -u root snmp_monitoring \
+  -se "SELECT COUNT(*) FROM access_points WHERE ip_address LIKE '192.168.1.%';" 2>/dev/null || echo "0")
+
+AP_COUNT=$(mysql --socket="$MYSQL_SOCK" -u root snmp_monitoring \
+  -se "SELECT COUNT(*) FROM access_points;" 2>/dev/null || echo "0")
+
+echo "[snmp] Access points in DB: $AP_COUNT (old demo: $OLD_AP)"
+if [ "$OLD_AP" != "0" ] || [ "$AP_COUNT" = "0" ]; then
+  echo "[snmp] Reseeding access points with real data..."
+  mysql --socket="$MYSQL_SOCK" -u root snmp_monitoring \
+    -e "DELETE FROM bandwidth_history; DELETE FROM access_points;" 2>/dev/null || true
+  php artisan db:seed --class=AccessPointSeeder --force --no-interaction 2>&1
+fi
+
+# ── 10. Connect VPN ──
+echo "[snmp] Connecting to CWE VPN..."
+bash "$APP_DIR/vpn-connect.sh" 2>&1 || echo "[snmp] VPN setup skipped (simulation mode active)"
+
+# ── 11. Run initial SNMP poll ──
 echo "[snmp] Running initial SNMP poll..."
 php artisan snmp:poll 2>/dev/null || true
 
-# ── 10. Clear & optimize ──
+# ── 12. Clear & optimize ──
 php artisan config:clear  --quiet
 php artisan route:clear   --quiet
 php artisan view:clear    --quiet
