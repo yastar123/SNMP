@@ -82,6 +82,28 @@ Startup script handles:
 - Schedule: `php artisan snmp:poll` every minute (via artisan schedule)
 - Manual poll available per-AP in the web interface
 
+## Monitoring Real-Time via VPN (di Localhost, bukan di Replit)
+
+Replit sandbox **tidak mendukung VPN L2TP/IPSec** (tidak ada `/dev/ppp` / `/dev/net/tun` — kernel restriction platform). Jadi di preview Replit, SNMP polling selalu jatuh ke "simulation mode". Untuk monitoring real-time ke jaringan CWE, jalankan project ini di komputer lokal (Windows) yang VPN-nya sudah terhubung:
+
+1. **Prasyarat lokal**: PHP 8.2+ dengan ekstensi `snmp` aktif (`php_snmp.dll` di `php.ini`), MySQL/MariaDB, Composer, Node (untuk asset build jika perlu).
+2. `composer install`, copy `.env.example` → `.env`, isi `DB_*` sesuai MySQL lokal, `php artisan key:generate`, `php artisan migrate --seed`.
+3. Set environment variable VPN sebelum start (PowerShell):
+   ```
+   $env:VPN_USER="vpn-cwe"
+   $env:VPN_PASSWORD="<password>"
+   $env:VPN_PSK="<preshared key>"
+   $env:VPN_SERVER="203.77.250.195"
+   ```
+   `app/Services/VpnConnector.php` otomatis memanggil `vpn-connect.ps1` (bikin VPN profile Windows + `rasdial`) setiap kali `snmp:poll` jalan — tidak perlu connect manual tiap saat, asal env var di atas selalu ter-set di sesi yang menjalankan server/scheduler.
+4. Tambahkan Access Point nyata lewat menu **Access Point → Tambah** (bukan seeder demo):
+   - IP Address: `10.0.1.67`
+   - SNMP Version: `2c`
+   - SNMP Community: sesuai yang dipakai di Paessler (default biasanya `public`)
+   - Port: `161`
+   - OID In/Out Octets & If Status: **cek dulu index interface yang benar** — default aplikasi pakai ifIndex `.12`, ini tebakan generik dan kemungkinan besar salah untuk UAP-AC-Pro-Gen2. Jalankan `snmpwalk -v2c -c public 10.0.1.67 1.3.6.1.2.1.2.2.1.2` untuk melihat daftar interface & index yang benar, baru isi OID `1.3.6.1.2.1.2.2.1.10.<index>` (in), `.16.<index>` (out), `.8.<index>` (status) di form edit AP.
+5. Jalankan polling terus-menerus: `php artisan schedule:work` (biarkan berjalan di terminal), atau daftarkan `php artisan schedule:run` di Windows Task Scheduler tiap menit. Polling manual bisa lewat tombol "Poll" di halaman detail AP atau `php artisan snmp:poll`.
+
 ## User Preferences
 - Language: Indonesian (Bahasa Indonesia)
 - Dark sidebar, clean card-based UI
