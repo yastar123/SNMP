@@ -72,11 +72,11 @@
             <div class="d-flex align-items-end gap-3 mt-2">
                 <div>
                     <div class="text-muted" style="font-size:11px">Download</div>
-                    <div style="font-size:20px;font-weight:800;color:#d97706">{{ $todayInGb }} GB</div>
+                    <div style="font-size:20px;font-weight:800;color:#d97706">{{ $hasBandwidthHistory ? $todayInGb . ' GB' : '—' }}</div>
                 </div>
                 <div>
                     <div class="text-muted" style="font-size:11px">Upload</div>
-                    <div style="font-size:20px;font-weight:800;color:#2563eb">{{ $todayOutGb }} GB</div>
+                    <div style="font-size:20px;font-weight:800;color:#2563eb">{{ $hasBandwidthHistory ? $todayOutGb . ' GB' : '—' }}</div>
                 </div>
             </div>
         </div>
@@ -122,9 +122,17 @@
                 <span class="live-indicator"><span class="live-dot"></span> Real-time</span>
             </div>
             <div class="card-body">
-                <div class="chart-wrapper">
-                    <canvas id="bandwidthChart"></canvas>
-                </div>
+                @if($hasBandwidthHistory)
+                    <div class="chart-wrapper">
+                        <canvas id="bandwidthChart"></canvas>
+                    </div>
+                @else
+                    <div class="border rounded p-4 text-center text-muted" style="min-height: 180px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+                        <i class="bi bi-info-circle" style="font-size:24px"></i>
+                        <div>Belum ada data bandwidth hari ini.</div>
+                        <div style="font-size:12px">Pastikan polling SNMP berjalan dan perangkat AP bisa diakses.</div>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
@@ -227,7 +235,69 @@
 
 @push('scripts')
 <script>
+const dashboardRefreshSeconds = 5;
+
+async function refreshDashboardData() {
+    try {
+        const response = await fetch('{{ route("api.status") }}', { cache: 'no-store' });
+        if (!response.ok) {
+            throw new Error('Gagal mengambil data dashboard');
+        }
+
+        const data = await response.json();
+        const tbody = document.getElementById('apTableBody');
+
+        if (tbody) {
+            const rows = data.aps.map((ap, i) => {
+                const st = ap.status;
+                const safe = {
+                    name: ap.name,
+                    ip: ap.ip_address,
+                    loc: ap.location || '—',
+                    label: ap.status_label,
+                    clients: ap.client_count,
+                    in_bps: ap.in_bps,
+                    out_bps: ap.out_bps,
+                    checked: ap.last_checked,
+                    id: parseInt(ap.id, 10) || 0,
+                };
+                const upBadge = `<span class="badge bg-primary bg-opacity-10 text-primary fw-semibold">${safe.clients}</span>`;
+                const downBadge = '<span class="text-muted">—</span>';
+                return `<tr>
+                    <td class="ps-4 text-muted">${i + 1}</td>
+                    <td><strong>${safe.name}</strong></td>
+                    <td><code style="background:#f1f5f9;padding:2px 7px;border-radius:5px;font-size:12px">${safe.ip}</code></td>
+                    <td>${safe.loc}</td>
+                    <td><span class="status-dot status-${st}">${safe.label}</span></td>
+                    <td>${st === 'up' ? upBadge : downBadge}</td>
+                    <td>${st === 'up' ? `<span class="text-success fw-semibold">↓ ${safe.in_bps}</span>` : downBadge}</td>
+                    <td>${st === 'up' ? `<span class="text-primary fw-semibold">↑ ${safe.out_bps}</span>` : downBadge}</td>
+                    <td style="font-size:12px;color:#64748b">${safe.checked}</td>
+                    <td><a href="/access-points/${safe.id}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a></td>
+                </tr>`;
+            }).join('');
+            tbody.innerHTML = rows;
+        }
+
+        if (document.getElementById('statOnline')) {
+            document.getElementById('statOnline').textContent = data.summary.online;
+        }
+        if (document.getElementById('statOffline')) {
+            document.getElementById('statOffline').textContent = data.summary.offline;
+        }
+        if (document.getElementById('statClients')) {
+            document.getElementById('statClients').textContent = data.summary.clients;
+        }
+        if (document.getElementById('statTotal')) {
+            document.getElementById('statTotal').textContent = data.summary.total;
+        }
+    } catch (error) {
+        console.warn('Refresh dashboard gagal:', error);
+    }
+}
+
 // ── Bandwidth Chart ──
+@if($hasBandwidthHistory)
 const chartData = @json($chartData);
 const labels = Array.from({length:24}, (_,i) => `${String(i).padStart(2,'0')}:00`);
 const inData  = new Array(24).fill(0);
@@ -262,6 +332,7 @@ const bwChart = new Chart(document.getElementById('bandwidthChart'), {
         }
     }
 });
+@endif
 
 // ── Status Donut Chart ──
 new Chart(document.getElementById('statusChart'), {
@@ -281,57 +352,8 @@ new Chart(document.getElementById('statusChart'), {
     }
 });
 
-// ── Auto-refresh table every 30s ──
-// Escape helper to prevent XSS when building DOM from API data
-function esc(str) {
-    const d = document.createElement('div');
-    d.appendChild(document.createTextNode(str == null ? '—' : String(str)));
-    return d.innerHTML;
-}
-
-async function refreshTable() {
-    try {
-        const r = await fetch('{{ route("api.status") }}');
-        const d = await r.json();
-        const tbody = document.getElementById('apTableBody');
-
-        // Build rows safely using DOM manipulation
-        const rows = d.aps.map((ap, i) => {
-            const st   = ap.status;
-            const safe = {
-                name:    esc(ap.name),
-                ip:      esc(ap.ip_address),
-                loc:     esc(ap.location || '—'),
-                label:   esc(ap.status_label),
-                clients: esc(ap.client_count),
-                in_bps:  esc(ap.in_bps),
-                out_bps: esc(ap.out_bps),
-                checked: esc(ap.last_checked),
-                id:      parseInt(ap.id, 10) || 0,
-            };
-            const upBadge    = `<span class="badge bg-primary bg-opacity-10 text-primary fw-semibold">${safe.clients}</span>`;
-            const downBadge  = '<span class="text-muted">—</span>';
-            return `<tr>
-                <td class="ps-4 text-muted">${i+1}</td>
-                <td><strong>${safe.name}</strong></td>
-                <td><code style="background:#f1f5f9;padding:2px 7px;border-radius:5px;font-size:12px">${safe.ip}</code></td>
-                <td>${safe.loc}</td>
-                <td><span class="status-dot status-${esc(st)}">${safe.label}</span></td>
-                <td>${st === 'up' ? upBadge : downBadge}</td>
-                <td>${st === 'up' ? `<span class="text-success fw-semibold">↓ ${safe.in_bps}</span>` : downBadge}</td>
-                <td>${st === 'up' ? `<span class="text-primary fw-semibold">↑ ${safe.out_bps}</span>` : downBadge}</td>
-                <td style="font-size:12px;color:#64748b">${safe.checked}</td>
-                <td><a href="/access-points/${safe.id}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a></td>
-            </tr>`;
-        }).join('');
-
-        tbody.innerHTML = rows;
-        document.getElementById('statOnline').textContent  = d.summary.online;
-        document.getElementById('statOffline').textContent = d.summary.offline;
-        document.getElementById('statClients').textContent = d.summary.clients;
-        document.getElementById('statTotal').textContent   = d.summary.total;
-    } catch(e) { console.warn('Refresh gagal:', e); }
-}
-setInterval(refreshTable, 30000);
+// ── Auto-refresh dashboard every few seconds ──
+refreshDashboardData();
+setInterval(refreshDashboardData, dashboardRefreshSeconds * 1000);
 </script>
 @endpush

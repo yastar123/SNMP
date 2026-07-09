@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AccessPoint;
 use App\Models\BandwidthHistory;
+use App\Services\SnmpPoller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -11,11 +12,15 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        app(SnmpPoller::class)->pollAll(1);
+
         $totalAp    = AccessPoint::count();
         $onlineAp   = AccessPoint::where('last_status', 'up')->count();
         $offlineAp  = AccessPoint::where('last_status', 'down')->count();
         $unknownAp  = AccessPoint::where('last_status', 'unknown')->count();
         $totalClients = AccessPoint::where('last_status', 'up')->sum('last_client_count');
+
+        $hasBandwidthHistory = BandwidthHistory::whereDate('recorded_at', today())->exists();
 
         // Total bandwidth hari ini (in bytes from history)
         $todayBw = BandwidthHistory::whereDate('recorded_at', today())
@@ -59,12 +64,14 @@ class DashboardController extends Controller
         return view('dashboard.index', compact(
             'totalAp', 'onlineAp', 'offlineAp', 'unknownAp', 'totalClients',
             'todayInGb', 'todayOutGb', 'weekInGb', 'weekOutGb', 'monthInGb', 'monthOutGb',
-            'accessPoints', 'chartData', 'statusData'
+            'accessPoints', 'chartData', 'statusData', 'hasBandwidthHistory'
         ));
     }
 
     public function apiStatus()
     {
+        app(SnmpPoller::class)->pollAll(1);
+
         $aps = AccessPoint::select('id', 'name', 'ip_address', 'location', 'last_status',
                 'last_client_count', 'last_in_bps', 'last_out_bps', 'last_checked_at')
             ->orderBy('name')

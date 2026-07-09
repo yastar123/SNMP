@@ -1,0 +1,26 @@
+[snmp] ── Starting SNMP Monitoring System ──
+[snmp] Starting MySQL...
+[snmp] MySQL started with PID 1360
+[snmp] Waiting for MySQL socket...
+[snmp] Waiting... 1s
+[snmp] Waiting... 2s
+[snmp] Waiting... 3s
+[snmp] Waiting... 4s
+[snmp] Waiting... 5s
++---+
+| 1 |
++---+
+| 1 |
++---+
+[snmp] MySQL ready after 6s
+[snmp] Setting up database...
+[snmp] Running migrations...
+
+  [37;44m INFO [39;49m Nothing to migrate.  
+
+[snmp] Users in DB: 4
+[snmp] Running initial SNMP poll...
+[32mMemulai polling SNMP...[39m
+[32mPolling selesai: 2026-07-08 14:00:54[39m
+[snmp] ✓ Ready — starting Laravel on 0.0.0.0:5000
+  [90mFailed to listen on 0.0.0.0:5000 (reason: Address already in use)[39m

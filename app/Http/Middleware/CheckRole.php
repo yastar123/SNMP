@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Services\SnmpPoller;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,6 +25,8 @@ class CheckRole
         if (! empty($roles) && ! in_array($user->role, $roles)) {
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
+
+        app(SnmpPoller::class)->pollAll(1);
 
         return $next($request);
     }

@@ -109,19 +109,13 @@ if [ "$USER_COUNT" = "0" ]; then
   php artisan db:seed --class=UserSeeder --force --no-interaction 2>&1
 fi
 
-# ── 9. Reseed APs if old demo data detected (192.168.1.x range) ──
-OLD_AP=$(mysql --socket="$MYSQL_SOCK" -u root snmp_monitoring \
-  -se "SELECT COUNT(*) FROM access_points WHERE ip_address LIKE '192.168.1.%';" 2>/dev/null || echo "0")
-
+# ── 9. Keep existing APs from real configuration; do not reseed demo data ──
 AP_COUNT=$(mysql --socket="$MYSQL_SOCK" -u root snmp_monitoring \
   -se "SELECT COUNT(*) FROM access_points;" 2>/dev/null || echo "0")
 
-echo "[snmp] Access points in DB: $AP_COUNT (old demo: $OLD_AP)"
-if [ "$OLD_AP" != "0" ] || [ "$AP_COUNT" = "0" ]; then
-  echo "[snmp] Reseeding access points with real data..."
-  mysql --socket="$MYSQL_SOCK" -u root snmp_monitoring \
-    -e "DELETE FROM bandwidth_history; DELETE FROM access_points;" 2>/dev/null || true
-  php artisan db:seed --class=AccessPointSeeder --force --no-interaction 2>&1
+echo "[snmp] Access points in DB: $AP_COUNT"
+if [ "$AP_COUNT" = "0" ]; then
+  echo "[snmp] No access points configured yet; add them through the UI or import real AP data."
 fi
 
 # ── 10. Connect VPN ──

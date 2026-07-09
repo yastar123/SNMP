@@ -1,0 +1,79 @@
+[snmp] ── Starting SNMP Monitoring System ──
+[snmp] Starting MySQL...
+[snmp] MySQL started with PID 3011
+[snmp] Waiting for MySQL socket...
+[snmp] Waiting... 1s
+[snmp] Waiting... 2s
++---+
+| 1 |
++---+
+| 1 |
++---+
+[snmp] MySQL ready after 3s
+[snmp] Setting up database...
+[snmp] Running migrations...
+
+  [37;44m INFO [39;49m Nothing to migrate.  
+
+[snmp] Users in DB: 4
+[snmp] Access points in DB: 25 (old demo: 0)
+[snmp] Connecting to CWE VPN...
+[vpn] Configuring L2TP ke 203.77.250.195...
+[vpn] Starting xl2tpd dalam mount namespace...
+[vpn] xl2tpd namespace PID: 3104
+[vpn] Menunggu xl2tpd siap...
+xl2tpd[3104]: Not looking for kernel SAref support.
+xl2tpd[3104]: L2TP kernel support not detected (try modprobing l2tp_ppp and pppol2tp)
+xl2tpd[3104]: xl2tpd version xl2tpd-1.3.19 started on repl PID:3104
+xl2tpd[3104]: Written by Mark Spencer, Copyright (C) 1998, Adtran, Inc.
+xl2tpd[3104]: Forked by Scott Balmos and David Stipp, (C) 2001
+xl2tpd[3104]: Inherited by Jeff McAdams, (C) 2002
+xl2tpd[3104]: Forked again by Xelerance (www.xelerance.com) (C) 2006-2016
+xl2tpd[3104]: Listening on IP address 0.0.0.0, port 1701
+[vpn] xl2tpd siap (1s)
+[vpn] Menghubungkan tunnel L2TP ke 203.77.250.195...
+xl2tpd[3104]: Connecting to host 203.77.250.195, port 1701
+xl2tpd[3104]: Connection established to 203.77.250.195, 1701.  Local: 59904, Remote: 724 (ref=0/0).
+xl2tpd[3104]: Calling on tunnel 59904
+xl2tpd[3104]: Call established with 203.77.250.195, Local: 4757, Remote: 353, Serial: 1 (ref=0/0)
+xl2tpd[3104]: start_pppd: I'm running: 
+xl2tpd[3104]: "/nix/store/5wrbb1d2cl9gypy6c570vhr637z7a930-ppp-2.5.2/sbin/pppd" 
+xl2tpd[3104]: "/dev/pts/1" 
+xl2tpd[3104]: "passive" 
+xl2tpd[3104]: "nodetach" 
+xl2tpd[3104]: ":" 
+xl2tpd[3104]: "debug" 
+xl2tpd[3104]: "file" 
+xl2tpd[3104]: "/home/runner/vpn_run/options.l2tpd" 
+/nix/store/5wrbb1d2cl9gypy6c570vhr637z7a930-ppp-2.5.2/sbin/pppd: You need to create the /dev/ppp device node by
+executing the following command as root:
+	mknod /dev/ppp c 108 0
+
+xl2tpd[3104]: child_handler : pppd exited for call 353 with code 4
+xl2tpd[3104]: call_close: Call 4757 to 203.77.250.195 disconnected
+xl2tpd[3104]: control_finish: Connection closed to 203.77.250.195, port 1701 (), Local: 59904, Remote: 724
+xl2tpd[3104]: Terminating pppd: sending TERM signal to pid 3113
+[vpn] INFO: ppp0 belum aktif — cek xl2tpd background log
+[vpn]   Tidak ada interface ppp
+[vpn]   Polling berjalan dalam simulation mode
+[snmp] Running initial SNMP poll...
+[32mMemulai polling SNMP...[39m
+[32mPolling selesai: 2026-07-08 14:34:04[39m
+[snmp] ✓ Ready — starting Laravel on 0.0.0.0:5000
+
+  [37;44m INFO [39;49m Server running on [1m[http://0.0.0.0:5000][22m.  
+
+[33m  [39m[33;1mPress Ctrl+C to stop the server[39;22m
+
+  [90m2026-07-08[39m 14:34:05 / [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 500.45ms[39m
+  [90m2026-07-08[39m 14:34:45 /login [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.27ms[39m
+  [90m2026-07-08[39m 14:34:45 /favicon.ico [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.13ms[39m
+  [90m2026-07-08[39m 14:42:44 / [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 1.61ms[39m
+  [90m2026-07-08[39m 14:43:42 / [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 500.52ms[39m
+  [90m2026-07-08[39m 14:43:42 /dashboard [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.09ms[39m
+  [90m2026-07-08[39m 14:43:42 /login [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.04ms[39m
+  [90m2026-07-08[39m 14:43:42 /favicon.ico [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.02ms[39m
+  [90m2026-07-08[39m 14:49:07 /login [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 2.88ms[39m
+  [90m2026-07-08[39m 14:49:07 /favicon.ico [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.19ms[39m
+  [90m2026-07-08[39m 14:55:44 /login [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.23ms[39m
+  [90m2026-07-08[39m 14:55:44 /favicon.ico [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.11ms[39m

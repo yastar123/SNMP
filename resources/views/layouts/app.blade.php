@@ -201,7 +201,6 @@
 <!-- Sidebar -->
 <aside class="sidebar">
     <a href="{{ route('dashboard') }}" class="sidebar-brand">
-        <div class="brand-icon"><i class="bi bi-wifi"></i></div>
         <div class="brand-text">
             <div class="title">SNMP Monitor</div>
             <div class="subtitle">WiFi Access Point</div>

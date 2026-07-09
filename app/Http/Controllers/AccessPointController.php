@@ -5,12 +5,15 @@ namespace App\Http\Controllers;
 use App\Models\AccessPoint;
 use App\Models\ActivityLog;
 use App\Models\BandwidthHistory;
+use App\Services\SnmpPoller;
 use Illuminate\Http\Request;
 
 class AccessPointController extends Controller
 {
     public function index(Request $request)
     {
+        app(SnmpPoller::class)->pollAll(1);
+
         $query = AccessPoint::with('creator');
 
         if ($request->filled('search')) {
@@ -64,6 +67,8 @@ class AccessPointController extends Controller
 
     public function show(AccessPoint $accessPoint)
     {
+        app(SnmpPoller::class)->pollAll(1);
+
         $history = BandwidthHistory::where('access_point_id', $accessPoint->id)
             ->orderByDesc('recorded_at')
             ->limit(50)

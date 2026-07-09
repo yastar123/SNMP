@@ -71,17 +71,17 @@
                     <div class="col-md-6">
                         <label class="form-label">OID In Octets</label>
                         <input type="text" name="oid_in_octets" class="form-control form-control-sm font-monospace"
-                            value="{{ old('oid_in_octets', $accessPoint->oid_in_octets) }}">
+                            value="{{ old('oid_in_octets', $accessPoint->oid_in_octets ?: '1.3.6.1.2.1.2.2.1.10.12') }}">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">OID Out Octets</label>
                         <input type="text" name="oid_out_octets" class="form-control form-control-sm font-monospace"
-                            value="{{ old('oid_out_octets', $accessPoint->oid_out_octets) }}">
+                            value="{{ old('oid_out_octets', $accessPoint->oid_out_octets ?: '1.3.6.1.2.1.2.2.1.16.12') }}">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">OID Interface Status</label>
                         <input type="text" name="oid_if_status" class="form-control form-control-sm font-monospace"
-                            value="{{ old('oid_if_status', $accessPoint->oid_if_status) }}">
+                            value="{{ old('oid_if_status', $accessPoint->oid_if_status ?: '1.3.6.1.2.1.2.2.1.8.12') }}">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label">OID Client Count (opsional)</label>

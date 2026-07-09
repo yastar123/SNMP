@@ -15,8 +15,15 @@ class ActivityLog extends Model
 
     public static function record(string $action, string $description = '', ?int $userId = null): void
     {
+        $resolvedUserId = $userId;
+
+        if ($resolvedUserId === null) {
+            $authUserId = auth()->id();
+            $resolvedUserId = is_numeric($authUserId) ? (int) $authUserId : null;
+        }
+
         static::create([
-            'user_id'     => $userId ?? auth()->id(),
+            'user_id'     => $resolvedUserId,
             'action'      => $action,
             'description' => $description,
             'ip_address'  => request()->ip(),

@@ -295,8 +295,6 @@
         </div>
         <div class="grid-overlay"></div>
 
-        <div class="brand-logo"><i class="bi bi-wifi"></i></div>
-
         <div class="brand-title">
             SNMP<br><span>Monitoring</span> System
         </div>
@@ -359,7 +357,7 @@
         <div class="form-card">
 
             <div class="form-header">
-                <h2>Selamat Datang 👋</h2>
+                <h2>Selamat Datang</h2>
                 <p>Masuk untuk mengakses dashboard monitoring</p>
             </div>
 
