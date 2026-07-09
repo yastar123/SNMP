@@ -9,7 +9,7 @@ class AccessPoint extends Model
     protected $fillable = [
         'name', 'ip_address', 'location', 'snmp_community', 'snmp_version',
         'snmp_port', 'oid_in_octets', 'oid_out_octets', 'oid_if_status',
-        'oid_client_count', 'is_active', 'last_status', 'last_in_octets',
+        'oid_client_count', 'oid_system_name', 'oid_system_uptime', 'oid_system_description', 'is_active', 'last_status', 'last_in_octets',
         'last_out_octets', 'last_client_count', 'last_in_bps', 'last_out_bps',
         'last_checked_at', 'created_by',
     ];

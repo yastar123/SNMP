@@ -12,8 +12,6 @@ class AccessPointController extends Controller
 {
     public function index(Request $request)
     {
-        app(SnmpPoller::class)->pollAll(1);
-
         $query = AccessPoint::with('creator');
 
         if ($request->filled('search')) {
@@ -67,8 +65,6 @@ class AccessPointController extends Controller
 
     public function show(AccessPoint $accessPoint)
     {
-        app(SnmpPoller::class)->pollAll(1);
-
         $history = BandwidthHistory::where('access_point_id', $accessPoint->id)
             ->orderByDesc('recorded_at')
             ->limit(50)
@@ -136,8 +132,13 @@ class AccessPointController extends Controller
     {
         // Trigger manual SNMP poll for single AP
         try {
-            app(\App\Services\SnmpPoller::class)->pollDevice($accessPoint);
-            return back()->with('success', "Polling berhasil untuk '{$accessPoint->name}'.");
+            $pollSucceeded = app(SnmpPoller::class)->pollDevice($accessPoint);
+
+            if ($pollSucceeded) {
+                return back()->with('success', "Polling berhasil untuk '{$accessPoint->name}'.");
+            }
+
+            return back()->with('error', "Polling gagal untuk '{$accessPoint->name}'. Tidak ada data SNMP valid yang diterima.");
         } catch (\Exception $e) {
             return back()->with('error', "Polling gagal: " . $e->getMessage());
         }

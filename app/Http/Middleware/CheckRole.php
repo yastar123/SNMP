@@ -26,8 +26,6 @@ class CheckRole
             abort(403, 'Anda tidak memiliki akses ke halaman ini.');
         }
 
-        app(SnmpPoller::class)->pollAll(1);
-
         return $next($request);
     }
 }

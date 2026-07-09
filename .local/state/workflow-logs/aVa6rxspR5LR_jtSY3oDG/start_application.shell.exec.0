@@ -1,0 +1,36 @@
+[snmp] ── Starting SNMP Monitoring System ──
+[snmp] Starting MySQL...
+[snmp] MySQL started with PID 2065
+[snmp] Waiting for MySQL socket...
+[snmp] Waiting... 1s
++---+
+| 1 |
++---+
+| 1 |
++---+
+[snmp] MySQL ready after 2s
+[snmp] Setting up database...
+[snmp] Running migrations...
+
+  [37;44m INFO [39;49m Nothing to migrate.  
+
+[snmp] Users in DB: 4
+[snmp] Access points in DB: 0
+[snmp] No access points configured yet; add them through the UI or import real AP data.
+[snmp] Connecting to CWE VPN...
+[vpn] ERROR: VPN_PASSWORD belum di-set. Tambahkan ke environment atau Replit Secrets.
+[snmp] VPN setup skipped (simulation mode active)
+[snmp] Running initial SNMP poll...
+[32mMemulai polling SNMP...[39m
+[32mPolling selesai: 2026-07-09 10:43:45[39m
+[snmp] ✓ Ready — starting Laravel on 0.0.0.0:5000
+
+  [37;44m INFO [39;49m Server running on [1m[http://0.0.0.0:5000][22m.  
+
+[33m  [39m[33;1mPress Ctrl+C to stop the server[39;22m
+
+  [90m2026-07-09[39m 10:43:46 / [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.12ms[39m
+  [90m2026-07-09[39m 10:43:51 / [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 500.34ms[39m
+  [90m2026-07-09[39m 10:43:51 /dashboard [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.04ms[39m
+  [90m2026-07-09[39m 10:43:51 /login [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.03ms[39m
+  [90m2026-07-09[39m 10:43:51 /favicon.ico [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [90m~ 0.02ms[39m

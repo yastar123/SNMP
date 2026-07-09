@@ -12,8 +12,6 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        app(SnmpPoller::class)->pollAll(1);
-
         $totalAp    = AccessPoint::count();
         $onlineAp   = AccessPoint::where('last_status', 'up')->count();
         $offlineAp  = AccessPoint::where('last_status', 'down')->count();
@@ -70,8 +68,6 @@ class DashboardController extends Controller
 
     public function apiStatus()
     {
-        app(SnmpPoller::class)->pollAll(1);
-
         $aps = AccessPoint::select('id', 'name', 'ip_address', 'location', 'last_status',
                 'last_client_count', 'last_in_bps', 'last_out_bps', 'last_checked_at')
             ->orderBy('name')

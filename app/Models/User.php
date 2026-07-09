@@ -19,11 +19,6 @@ class User extends Authenticatable
         'is_active' => 'boolean',
     ];
 
-    public function getAuthIdentifierName(): string
-    {
-        return 'username';
-    }
-
     public function isSuperAdmin(): bool
     {
         return $this->role === 'super_admin';

@@ -27,7 +27,6 @@ Route::middleware(['auth', 'check.role'])->group(function () {
 
     // Access Points (super_admin only for create/edit/delete)
     Route::get('/access-points',                [AccessPointController::class, 'index'])->name('access-points.index');
-    Route::get('/access-points/{accessPoint}',  [AccessPointController::class, 'show'])->name('access-points.show');
 
     Route::middleware('check.role:super_admin')->group(function () {
         Route::get('/access-points/create',              [AccessPointController::class, 'create'])->name('access-points.create');
@@ -37,6 +36,11 @@ Route::middleware(['auth', 'check.role'])->group(function () {
         Route::delete('/access-points/{accessPoint}',    [AccessPointController::class, 'destroy'])->name('access-points.destroy');
         Route::post('/access-points/{accessPoint}/toggle', [AccessPointController::class, 'toggleActive'])->name('access-points.toggle');
         Route::post('/access-points/{accessPoint}/poll',   [AccessPointController::class, 'poll'])->name('access-points.poll');
+    });
+
+    Route::get('/access-points/{accessPoint}',  [AccessPointController::class, 'show'])->name('access-points.show');
+
+    Route::middleware('check.role:super_admin')->group(function () {
 
         // Admin management (super_admin only)
         Route::get('/admins',                [AdminController::class, 'index'])->name('admins.index');

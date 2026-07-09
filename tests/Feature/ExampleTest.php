@@ -10,10 +10,13 @@ class ExampleTest extends TestCase
     /**
      * A basic test example.
      */
-    public function test_the_application_returns_a_successful_response(): void
+    public function test_the_application_redirects_root_to_login_when_guest(): void
     {
+        // '/' always redirects to dashboard, which itself redirects guests to login.
         $response = $this->get('/');
+        $response->assertRedirect(route('dashboard'));
 
-        $response->assertStatus(200);
+        $response = $this->get('/dashboard');
+        $response->assertRedirect(route('login'));
     }
 }

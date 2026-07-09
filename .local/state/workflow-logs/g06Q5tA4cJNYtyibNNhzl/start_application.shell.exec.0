@@ -1,0 +1,24 @@
+[snmp] ── Starting SNMP Monitoring System ──
+[snmp] Initialising MySQL data directory...
+2026-07-09T10:21:51.839143Z 0 [System] [MY-013169] [Server] /nix/store/s2lbn1axpc79kwnc829k5idkwabfq459-mysql-8.0.42/bin/mysqld (mysqld 8.0.42) initializing of server in progress as process 226
+2026-07-09T10:21:51.981106Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-07-09T10:21:53.254054Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-07-09T10:21:55.351935Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+[snmp] Starting MySQL...
+[snmp] MySQL started with PID 306
+[snmp] Waiting for MySQL socket...
+[snmp] Waiting... 1s
++---+
+| 1 |
++---+
+| 1 |
++---+
+[snmp] MySQL ready after 2s
+[snmp] Setting up database...
+
+Warning: require(/home/runner/workspace/vendor/autoload.php): Failed to open stream: No such file or directory in /home/runner/workspace/artisan on line 10
+
+Fatal error: Uncaught Error: Failed opening required '/home/runner/workspace/vendor/autoload.php' (include_path='.:/nix/store/nn6fbrcavsj77zg7xxx3r6gnpd50qi5s-php-8.2.23/lib/php') in /home/runner/workspace/artisan:10
+Stack trace:
+#0 {main}
+  thrown in /home/runner/workspace/artisan on line 10

@@ -20,6 +20,9 @@ return new class extends Migration
             $table->string('oid_out_octets', 100)->nullable()->default('1.3.6.1.2.1.2.2.1.16.1');
             $table->string('oid_if_status', 100)->nullable()->default('1.3.6.1.2.1.2.2.1.8.1');
             $table->string('oid_client_count', 100)->nullable();
+            $table->string('oid_system_name', 100)->nullable()->default('1.3.6.1.2.1.1.5.0');
+            $table->string('oid_system_uptime', 100)->nullable()->default('1.3.6.1.2.1.1.3.0');
+            $table->string('oid_system_description', 100)->nullable()->default('1.3.6.1.2.1.1.1.0');
             $table->boolean('is_active')->default(true);
             $table->enum('last_status', ['up', 'down', 'unknown'])->default('unknown');
             $table->bigInteger('last_in_octets')->unsigned()->nullable();
